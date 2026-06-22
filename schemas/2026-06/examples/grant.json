@@ -1,0 +1,12 @@
+{
+  "exclude_dimensions": [],
+  "grant_id": "grt_example",
+  "include_hypotheses": false,
+  "issued_at": "2026-06-16T00:00:00Z",
+  "purpose": "example",
+  "scopes": [
+    "alma.person.read",
+    "alma.observe"
+  ],
+  "ttl": null
+}

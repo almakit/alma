@@ -1,0 +1,21 @@
+{
+  "name": "propose_out_of_scope_is_rejected",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read", "alma.propose"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "propose_facet",
+    "dimension": "spirituality.beliefs",
+    "value": "devout",
+    "reason": "stated belief"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "SCOPE_EXCEEDED"
+  }
+}

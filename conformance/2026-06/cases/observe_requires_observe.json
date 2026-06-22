@@ -1,0 +1,21 @@
+{
+  "name": "observe_requires_observe",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "observe",
+    "dimension": "person.display_name",
+    "direction": "supports",
+    "summary": "agent saw the person use this name"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "OBSERVE_FORBIDDEN"
+  }
+}

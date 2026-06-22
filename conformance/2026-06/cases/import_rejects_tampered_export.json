@@ -1,0 +1,12 @@
+{
+  "name": "import_rejects_tampered_export",
+  "category": "portability",
+  "operation": {
+    "type": "import_tampered_export"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "EXPORT_VERIFICATION_FAILED",
+    "error_contains": "signature verification failed"
+  }
+}

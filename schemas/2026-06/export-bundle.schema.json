@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExportBundle",
+  "description": "Signed export payload before compact-JWS encoding.",
+  "type": "object",
+  "properties": {
+    "events": {
+      "description": "Full event log to replay on import.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    },
+    "meta": {
+      "description": "Bundle metadata.",
+      "$ref": "#/$defs/BundleMeta"
+    }
+  },
+  "required": [
+    "meta",
+    "events"
+  ],
+  "$defs": {
+    "BundleMeta": {
+      "description": "Metadata describing an exported bundle.",
+      "type": "object",
+      "properties": {
+        "exported_at": {
+          "description": "When the bundle was exported (RFC 3339).",
+          "type": "string"
+        },
+        "schema_version": {
+          "description": "Bundle schema version, for forward compatibility.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "subject_id": {
+          "description": "The exported subject.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "subject_id",
+        "exported_at"
+      ]
+    },
+    "Direction": {
+      "description": "Whether a signal supports or contradicts a value.",
+      "oneOf": [
+        {
+          "description": "The signal argues for the value.",
+          "type": "string",
+          "const": "supports"
+        },
+        {
+          "description": "The signal argues against the value.",
+          "type": "string",
+          "const": "contradicts"
+        }
+      ]
+    },
+    "Event": {
+      "description": "An immutable fact appended to the log.",
+      "type": "object",
+      "properties": {
+        "at": {
+          "description": "Event timestamp (RFC 3339).",
+          "type": "string"
+        },
+        "dimension": {
+          "description": "Target dimension, for claim/signal events.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "description": "Whether a signal supports or contradicts the value.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Direction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "description": "Unique id (`evt_<uuid>`).",
+          "type": "string"
+        },
+        "payload": {
+          "description": "Free-form payload for meta events (grants, audit, lifecycle)."
+        },
+        "source": {
+          "description": "Where the event came from (e.g. `alma_report`, `behavior`, `prior:<lens>`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject_id": {
+          "description": "The person this event is about.",
+          "type": "string"
+        },
+        "type": {
+          "description": "What kind of event this is.",
+          "$ref": "#/$defs/EventType"
+        },
+        "value": {
+          "description": "Asserted or proposed value."
+        },
+        "value_type": {
+          "description": "Shape of `value`, when present.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "subject_id",
+        "type",
+        "at"
+      ]
+    },
+    "EventType": {
+      "description": "Kind of event recorded in the log.\n\n[`EventType::ClaimCreated`], [`EventType::AlmaReport`], [`EventType::Signal`],\n[`EventType::DecayApplied`] and [`EventType::LensRemoved`] drive the facet\nprojection; the rest are consent, audit, entitlement and access-request meta\nevents folded by their own readers ([`crate::grants`], [`crate::store`]).",
+      "oneOf": [
+        {
+          "description": "A new claim asserted directly (seed or import).",
+          "type": "string",
+          "const": "claim_created"
+        },
+        {
+          "description": "The subject confirming or stating a facet value about themselves.",
+          "type": "string",
+          "const": "alma_report"
+        },
+        {
+          "description": "Evidence for or against a value (observation, behavior, prior).",
+          "type": "string",
+          "const": "signal"
+        },
+        {
+          "description": "A grant was issued (consent).",
+          "type": "string",
+          "const": "grant_issued"
+        },
+        {
+          "description": "A grant was revoked.",
+          "type": "string",
+          "const": "grant_revoked"
+        },
+        {
+          "description": "A read was served (audit trail).",
+          "type": "string",
+          "const": "view_served"
+        },
+        {
+          "description": "A decay reference point folded during replay.",
+          "type": "string",
+          "const": "decay_applied"
+        },
+        {
+          "description": "A paid Lens was entitled for installation.",
+          "type": "string",
+          "const": "lens_entitled"
+        },
+        {
+          "description": "A Lens was removed; its prior signals are tombstoned on replay.",
+          "type": "string",
+          "const": "lens_removed"
+        },
+        {
+          "description": "A Lens entitlement was revoked.",
+          "type": "string",
+          "const": "entitlement_revoked"
+        },
+        {
+          "description": "An out-of-band access request was made.",
+          "type": "string",
+          "const": "access_requested"
+        },
+        {
+          "description": "An access request was approved or denied.",
+          "type": "string",
+          "const": "access_request_resolved"
+        },
+        {
+          "description": "An agent staged a non-mutating facet save proposal awaiting approval.",
+          "type": "string",
+          "const": "facet_proposed"
+        },
+        {
+          "description": "A human approved a pending proposal, minting a one-time approval token.",
+          "type": "string",
+          "const": "proposal_approved"
+        },
+        {
+          "description": "A human denied a pending proposal.",
+          "type": "string",
+          "const": "proposal_denied"
+        },
+        {
+          "description": "An approval token was consumed to persist a durable facet.",
+          "type": "string",
+          "const": "proposal_consumed"
+        }
+      ]
+    },
+    "ValueType": {
+      "description": "Shape of a facet's value, used to pick a reconciliation strategy later.",
+      "oneOf": [
+        {
+          "description": "Free-form text.",
+          "type": "string",
+          "const": "narrative"
+        },
+        {
+          "description": "A numeric point on a scale.",
+          "type": "string",
+          "const": "scale"
+        },
+        {
+          "description": "One or more discrete labels.",
+          "type": "string",
+          "const": "categorical"
+        }
+      ]
+    }
+  }
+}

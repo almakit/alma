@@ -1,0 +1,25 @@
+[package]
+name = "alma-spec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+readme = "../../README.md"
+description = "Canonical Alma schema: dimensions, layers, scopes, sensitivity, onboarding, and lens vocabulary."
+
+[features]
+default = []
+schema = ["dep:schemars"]
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+schemars = { workspace = true, optional = true }

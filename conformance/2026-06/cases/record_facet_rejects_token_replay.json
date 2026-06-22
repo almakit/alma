@@ -1,0 +1,21 @@
+{
+  "name": "record_facet_rejects_token_replay",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read", "alma.propose"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "record_facet_token_invalid",
+    "dimension": "person.display_name",
+    "value": "Alma",
+    "scenario": "replay"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "APPROVAL_INVALID"
+  }
+}

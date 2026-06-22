@@ -1,0 +1,17 @@
+{
+  "name": "lens_mapped_target_must_be_canonical",
+  "category": "lens_boundary",
+  "operation": {
+    "type": "parse_lens_input",
+    "input": {
+      "lens_id": "big_five",
+      "native": [{ "key": "openness", "value": "high" }],
+      "mapped": [{ "dimension": "big_five.openness", "value": "high" }]
+    }
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "LENS_INPUT_INVALID",
+    "error_contains": "unknown layer 'big_five'"
+  }
+}

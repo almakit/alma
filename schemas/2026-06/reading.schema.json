@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reading",
+  "description": "Consent-filtered projection served by `alma_get_reading`.",
+  "type": "object",
+  "properties": {
+    "contested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "do_not_store": {
+      "type": "boolean"
+    },
+    "excluded_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/FacetView"
+      }
+    },
+    "focus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grant_id": {
+      "type": "string"
+    },
+    "issued_for": {
+      "type": "string"
+    },
+    "motivators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reading": {
+      "type": "string"
+    },
+    "ttl": {
+      "type": "string"
+    },
+    "watch_outs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "reading",
+    "issued_for",
+    "grant_id",
+    "focus",
+    "motivators",
+    "watch_outs",
+    "contested",
+    "excluded_dimensions",
+    "facets",
+    "ttl",
+    "do_not_store"
+  ],
+  "$defs": {
+    "AlternativeEntry": {
+      "description": "Competing value exposed for a contested Facet in a Reading.",
+      "type": "object",
+      "properties": {
+        "confidence": {
+          "type": "number",
+          "format": "double"
+        },
+        "summary": true
+      },
+      "required": [
+        "summary",
+        "confidence"
+      ]
+    },
+    "FacetView": {
+      "description": "Public wire representation of one visible Facet in a Reading.",
+      "type": "object",
+      "properties": {
+        "alternative": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlternativeEntry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "format": "double"
+        },
+        "contested": {
+          "type": "boolean"
+        },
+        "hypothesis": {
+          "type": "boolean"
+        },
+        "summary": true
+      },
+      "required": [
+        "summary",
+        "confidence",
+        "contested",
+        "hypothesis"
+      ]
+    }
+  }
+}

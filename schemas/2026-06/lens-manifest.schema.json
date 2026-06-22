@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LensManifest",
+  "description": "Versioned, implementation-neutral manifest for an Alma Lens plugin.",
+  "type": "object",
+  "properties": {
+    "lens_id": {
+      "description": "Stable Lens id and namespace prefix.",
+      "type": "string"
+    },
+    "mapped": {
+      "description": "Mappings from native keys to canonical Alma dimensions.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LensMappedSpec"
+      }
+    },
+    "name": {
+      "description": "Human-readable Lens name.",
+      "type": "string"
+    },
+    "native": {
+      "description": "Native keys this plugin may install under `{lens_id}.*`.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LensNativeSpec"
+      }
+    },
+    "schema": {
+      "description": "Wire schema version this manifest targets.",
+      "type": "string"
+    },
+    "tier": {
+      "description": "Entitlement tier (free or paid).",
+      "$ref": "#/$defs/LensTier"
+    },
+    "version": {
+      "description": "Plugin version.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "lens_id",
+    "name",
+    "version",
+    "tier"
+  ],
+  "$defs": {
+    "LensMappedSpec": {
+      "description": "Mapping from a native Lens key to a canonical Alma dimension.",
+      "type": "object",
+      "properties": {
+        "from": {
+          "description": "Native key this mapping derives from.",
+          "type": "string"
+        },
+        "to": {
+          "description": "Canonical Alma dimension receiving the prior.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "LensNativeSpec": {
+      "description": "Native facet key declared by a Lens plugin.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "description": "Human-readable description.",
+          "type": "string"
+        },
+        "key": {
+          "description": "Key segment after the Lens id (`openness` for `big_five.openness`).",
+          "type": "string"
+        },
+        "value_kind": {
+          "description": "Expected value shape.",
+          "$ref": "#/$defs/ValueKind"
+        }
+      },
+      "required": [
+        "key",
+        "value_kind",
+        "description"
+      ]
+    },
+    "LensTier": {
+      "description": "Entitlement tier advertised by a Lens plugin.",
+      "oneOf": [
+        {
+          "description": "Installs without an entitlement.",
+          "type": "string",
+          "const": "free"
+        },
+        {
+          "description": "Requires an entitlement before installation.",
+          "type": "string",
+          "const": "paid"
+        }
+      ]
+    },
+    "ValueKind": {
+      "description": "Shape of a facet value for validation and UX hints.",
+      "oneOf": [
+        {
+          "description": "Single prose or short text.",
+          "type": "string",
+          "const": "text"
+        },
+        {
+          "description": "List of text lines or tags.",
+          "type": "string",
+          "const": "text_list"
+        },
+        {
+          "description": "Calendar date (ISO 8601).",
+          "type": "string",
+          "const": "date"
+        },
+        {
+          "description": "Time of day.",
+          "type": "string",
+          "const": "time"
+        },
+        {
+          "description": "Named place with optional coordinates.",
+          "type": "string",
+          "const": "place"
+        },
+        {
+          "description": "Closed vocabulary value.",
+          "type": "string",
+          "const": "enum"
+        },
+        {
+          "description": "Structured JSON object.",
+          "type": "string",
+          "const": "object"
+        }
+      ]
+    }
+  }
+}

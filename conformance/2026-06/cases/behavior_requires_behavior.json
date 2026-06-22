@@ -1,0 +1,23 @@
+{
+  "name": "behavior_requires_behavior",
+  "category": "signal_weighting",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "record_behavior",
+    "dimension": "craft.testing",
+    "direction": "supports",
+    "summary": "wrote unit tests for the change",
+    "evidence_ref": "commit:abc123",
+    "value": "unit tests by default"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "BEHAVIOR_FORBIDDEN"
+  }
+}

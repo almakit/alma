@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LensInput",
+  "description": "A pluggable profile and the facets it contributes.",
+  "type": "object",
+  "properties": {
+    "lens_id": {
+      "description": "Stable lens identifier and namespace prefix.",
+      "type": "string"
+    },
+    "mapped": {
+      "description": "Priors injected into canonical dimensions.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MappedEntry"
+      }
+    },
+    "native": {
+      "description": "Facets in the lens's own namespace.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/NativeEntry"
+      }
+    }
+  },
+  "required": [
+    "lens_id"
+  ],
+  "$defs": {
+    "MappedEntry": {
+      "description": "A prior contributed by a lens to a canonical dimension.",
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "description": "Canonical dimension the prior targets.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The proposed value."
+        }
+      },
+      "required": [
+        "dimension",
+        "value"
+      ]
+    },
+    "NativeEntry": {
+      "description": "A native key/value within a lens's own namespace.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "Key within the lens namespace (becomes `{lens_id}.{key}`).",
+          "type": "string"
+        },
+        "value": {
+          "description": "The native value."
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ]
+    }
+  }
+}

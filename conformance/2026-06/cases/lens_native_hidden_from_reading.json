@@ -1,0 +1,46 @@
+{
+  "name": "lens_native_hidden_from_reading",
+  "category": "lens_boundary",
+  "initial_events": [
+    {
+      "event_id": "evt_conf_lens_native",
+      "subject_id": "sub_conformance",
+      "type": "signal",
+      "dimension": "big_five.openness",
+      "value": "high",
+      "value_type": "narrative",
+      "source": "prior:big_five",
+      "payload": null,
+      "direction": "supports",
+      "at": "2026-06-16T00:00:00Z"
+    },
+    {
+      "event_id": "evt_conf_lens_mapped",
+      "subject_id": "sub_conformance",
+      "type": "signal",
+      "dimension": "core.decision_style",
+      "value": "fast starts",
+      "value_type": "narrative",
+      "source": "prior:big_five",
+      "payload": null,
+      "direction": "supports",
+      "at": "2026-06-16T00:00:01Z"
+    }
+  ],
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.core.read", "alma.big_five.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "get_reading"
+  },
+  "expected": {
+    "status": "ok",
+    "facets_present": ["core.decision_style"],
+    "facets_absent": ["big_five.openness"],
+    "audit_view_served_delta": 1
+  }
+}

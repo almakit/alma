@@ -1,0 +1,20 @@
+{
+  "name": "record_facet_without_report_scope_is_forbidden",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "record_facet",
+    "dimension": "person.display_name",
+    "value": "Alma"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "REPORT_FORBIDDEN"
+  }
+}

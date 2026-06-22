@@ -1,0 +1,15 @@
+{
+  "lens_id": "big_five",
+  "mapped": [
+    {
+      "dimension": "style.communication",
+      "value": "direct"
+    }
+  ],
+  "native": [
+    {
+      "key": "openness",
+      "value": "high"
+    }
+  ]
+}

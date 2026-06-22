@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Alma - portable self model for AI agents."
+repository = "https://github.com/almaprotocol/alma"
+homepage = "https://github.com/almaprotocol/alma"
+documentation = "https://github.com/almaprotocol/alma"
+readme = "README.md"
+keywords = ["self-model", "mcp", "agents", "identity", "event-sourcing"]
+categories = ["data-structures", "command-line-utilities"]
+authors = ["Alma contributors"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# High-value pedantic lints kept on top of `all`.
+doc_link_with_quotes = "warn"
+explicit_iter_loop = "warn"
+manual_let_else = "warn"
+needless_continue = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+unnested_or_patterns = "warn"
+
+[workspace.dependencies]
+rmcp = { version = "1", features = ["server", "macros", "schemars", "transport-io"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+anyhow = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+ed25519-dalek = "2"
+base64 = "0.22"
+getrandom = "0.2"
+ratatui = "0.30"
+crossterm = "0.29"
+alma-core = { path = "crates/core", version = "0.1.0" }
+alma-spec = { path = "crates/spec", version = "0.1.0" }
+alma-support = { path = "crates/support", version = "0.1.0" }
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"

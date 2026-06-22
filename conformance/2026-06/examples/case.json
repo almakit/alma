@@ -1,0 +1,19 @@
+{
+  "name": "example_case",
+  "category": "example",
+  "initial_events": [],
+  "grant": {
+    "grant_id": "grt_example",
+    "scopes": ["alma.person.read"],
+    "purpose": "example",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "get_reading"
+  },
+  "expected": {
+    "status": "ok",
+    "audit_view_served_delta": 1
+  }
+}

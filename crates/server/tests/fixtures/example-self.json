@@ -1,0 +1,45 @@
+{
+  "subject_id": "example",
+  "claims": [
+    {
+      "dimension": "person.display_name",
+      "value": "Example"
+    },
+    {
+      "dimension": "person.locale",
+      "value": "en-US"
+    },
+    {
+      "dimension": "identity.role",
+      "value": "software developer"
+    },
+    {
+      "dimension": "life.current_context",
+      "value": "maintaining a few side projects"
+    },
+    {
+      "dimension": "principles.work",
+      "value": "values clear communication and steady progress"
+    },
+    {
+      "dimension": "values.named",
+      "value": [
+        "curiosity",
+        "honesty",
+        "craft"
+      ]
+    },
+    {
+      "dimension": "craft.testing",
+      "value": "writes fast tests for the behavior that matters"
+    },
+    {
+      "dimension": "prefs.tone",
+      "value": "warm and direct"
+    },
+    {
+      "dimension": "prefs.answer_structure",
+      "value": "a short summary first, then the details or steps"
+    }
+  ]
+}

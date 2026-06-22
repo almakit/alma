@@ -1,0 +1,21 @@
+{
+  "name": "propose_does_not_mutate",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read", "alma.propose"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "propose_facet",
+    "dimension": "person.display_name",
+    "value": "Alma",
+    "reason": "stated preference"
+  },
+  "expected": {
+    "status": "ok",
+    "facets_absent": ["person.display_name"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-06-16T00:00:00Z",
+  "dimension": "person.display_name",
+  "direction": null,
+  "event_id": "evt_example",
+  "payload": null,
+  "source": "alma_report",
+  "subject_id": "sub_example",
+  "type": "alma_report",
+  "value": "Alma",
+  "value_type": "narrative"
+}

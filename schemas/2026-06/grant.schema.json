@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grant",
+  "description": "A scoped, purpose-bound authorization over the self model.",
+  "type": "object",
+  "properties": {
+    "exclude_dimensions": {
+      "description": "Dimensions or layers explicitly withheld from this grant.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "grant_id": {
+      "description": "Unique id (`grt_<uuid>`).",
+      "type": "string"
+    },
+    "include_hypotheses": {
+      "description": "Whether hypotheses (ungrounded facets) are visible under this grant.",
+      "type": "boolean",
+      "default": false
+    },
+    "issued_at": {
+      "description": "When the grant was issued (RFC 3339).",
+      "type": "string"
+    },
+    "purpose": {
+      "description": "Why the grant was issued; bound to every served read.",
+      "type": "string"
+    },
+    "scopes": {
+      "description": "Scopes this grant authorizes (read/observe/behavior/propose).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ttl": {
+      "description": "Optional expiry (RFC 3339); `None` never expires.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "grant_id",
+    "scopes",
+    "purpose",
+    "issued_at"
+  ]
+}

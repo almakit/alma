@@ -1,0 +1,20 @@
+{
+  "lens_id": "big_five",
+  "mapped": [
+    {
+      "from": "openness",
+      "to": "style.communication"
+    }
+  ],
+  "name": "Big Five (OCEAN)",
+  "native": [
+    {
+      "description": "openness trait",
+      "key": "openness",
+      "value_kind": "enum"
+    }
+  ],
+  "schema": "2026-06",
+  "tier": "paid",
+  "version": "0.1.0"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "behavior_outweighs_observe",
+  "category": "reconciliation",
+  "operation": {
+    "type": "compare_signal_weights",
+    "dimension": "craft.testing",
+    "initial_value": "unit tests by default",
+    "direction": "contradicts",
+    "summary": "skipped tests in a small change",
+    "evidence_ref": "commit:abc123"
+  },
+  "expected": {
+    "status": "ok",
+    "behavior_changes_more_than_observe": true
+  }
+}

@@ -1,0 +1,29 @@
+/target
+target/
+
+# Local store and signing keys (never commit a real self or private key)
+*.db
+*.db-wal
+*.db-shm
+.alma/
+keys/
+
+# Smoke-test artifacts
+.smoke/*.db
+.smoke/*.db-wal
+.smoke/*.db-shm
+.smoke/keys/
+.smoke/*.jws
+
+# Coverage
+/llvm-cov
+
+# Editor / local tooling state (may contain absolute machine paths)
+.cursor/
+
+# Generated artifacts written next to the store
+alma-reading.md
+alma-profile-template.md
+alma-export.jws
+
+.agent/

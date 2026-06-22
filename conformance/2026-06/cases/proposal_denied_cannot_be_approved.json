@@ -1,0 +1,21 @@
+{
+  "name": "proposal_denied_cannot_be_approved",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read", "alma.propose"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "deny_proposal_then_approve",
+    "dimension": "person.display_name",
+    "value": "Alma",
+    "reason": "conformance"
+  },
+  "expected": {
+    "status": "error",
+    "error_contains": "not pending"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "propose_requires_propose",
+  "category": "consented_write",
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": []
+  },
+  "operation": {
+    "type": "propose_facet",
+    "dimension": "person.display_name",
+    "value": "Alma",
+    "reason": "stated preference"
+  },
+  "expected": {
+    "status": "error",
+    "error_code": "PROPOSE_FORBIDDEN"
+  }
+}

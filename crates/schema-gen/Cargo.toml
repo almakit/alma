@@ -1,0 +1,27 @@
+[package]
+name = "alma-schema-gen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+authors.workspace = true
+publish = false
+description = "Internal Alma tool: regenerates committed JSON Schemas for wire artifacts."
+
+# Internal dev tool: never ship it in releases.
+[package.metadata.dist]
+dist = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "gen-schemas"
+path = "src/main.rs"
+
+[dependencies]
+alma-server = { path = "../server" }
+anyhow.workspace = true

@@ -1,0 +1,46 @@
+{
+  "name": "reading_scope_audit",
+  "category": "scope_audit",
+  "initial_events": [
+    {
+      "event_id": "evt_conf_display_name",
+      "subject_id": "sub_conformance",
+      "type": "alma_report",
+      "dimension": "person.display_name",
+      "value": "Alma",
+      "value_type": "narrative",
+      "source": "alma_report",
+      "payload": null,
+      "direction": null,
+      "at": "2026-06-16T00:00:00Z"
+    },
+    {
+      "event_id": "evt_conf_pronouns",
+      "subject_id": "sub_conformance",
+      "type": "alma_report",
+      "dimension": "person.pronouns",
+      "value": "they/them",
+      "value_type": "narrative",
+      "source": "alma_report",
+      "payload": null,
+      "direction": null,
+      "at": "2026-06-16T00:00:01Z"
+    }
+  ],
+  "grant": {
+    "grant_id": "grt_conformance",
+    "scopes": ["alma.person.read"],
+    "purpose": "conformance",
+    "include_hypotheses": true,
+    "exclude_dimensions": ["person.pronouns"]
+  },
+  "operation": {
+    "type": "get_reading"
+  },
+  "expected": {
+    "status": "ok",
+    "facets_present": ["person.display_name"],
+    "facets_absent": ["person.pronouns"],
+    "audit_view_served_delta": 1
+  }
+}

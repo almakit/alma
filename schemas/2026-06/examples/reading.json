@@ -1,0 +1,13 @@
+{
+  "do_not_store": true,
+  "facets": {
+    "person.display_name": {
+      "confidence": 0.8,
+      "summary": "Alma"
+    }
+  },
+  "grant_id": "grt_example",
+  "issued_for": "example",
+  "reading": "general",
+  "ttl": "2026-06-16T01:00:00Z"
+}
